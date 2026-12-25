@@ -384,12 +384,11 @@
     // ====== APNI SETTING YAHAN BADLEIN ======
     const MY_WHATSAPP_NUMBER = "918080227647";
     const ADMIN_PASSWORD     = "pankaj";
-    const SUPABASE_URL       = "https://supabase.co";
+    const SUPABASE_URL       = "https://shqsaxwpbtbykhdfssym.supabase.co";
     const SUPABASE_ANON_KEY  = "sb_publishable_XG8DlTl6czKr7Uqwj1r-pA_rGB9XALU";
     // ========================================
 
-    const isSupabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_YOUR");
-    const supabase = isSupabaseReady ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const container = document.getElementById("product-container");
     const statusMsg = document.getElementById("status-msg");
@@ -398,3 +397,7 @@
     const adminPanel = document.getElementById("admin-panel");
 
     let allProducts = [];
+    let selectedImageBase64 = "";
+    let currentOrder = { name: "", price: "", img: "" };
+
+    function escapeHTML(str = "") {
