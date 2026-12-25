@@ -431,7 +431,7 @@
       statusMsg.textContent = "Products load ho rahe hain...";
       try {
         var res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=id.desc", {
-          headers: { "apikey": SUPABASE_ANON_KEY}
+         headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
         });
         if (!res.ok) throw new Error("Load failed");
         allProducts = await res.json();
@@ -500,7 +500,7 @@
       try {
         var res = await fetch(SUPABASE_URL + "/rest/v1/products", {
           method: "POST",
-          headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+         headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ name: name, price: price, image_url: selectedImageBase64 })
         });
         if (!res.ok) throw new Error("Save failed");
@@ -524,7 +524,7 @@
       try {
         var res = await fetch(SUPABASE_URL + "/rest/v1/products?id=eq." + id, {
           method: "DELETE",
-          headers: { "apikey": SUPABASE_ANON_KEY}
+         headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
         });
         if (!res.ok) throw new Error("Delete failed");
         loadProducts();
